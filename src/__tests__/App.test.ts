@@ -4,6 +4,7 @@ import { createRouter, createMemoryHistory } from 'vue-router'
 import App from '../App.vue'
 import HomeView from '../views/HomeView.vue'
 import AboutView from '../views/AboutView.vue'
+import ContactView from '../views/ContactView.vue'
 
 function createTestRouter() {
   return createRouter({
@@ -11,6 +12,7 @@ function createTestRouter() {
     routes: [
       { path: '/', name: 'home', component: HomeView },
       { path: '/about', name: 'about', component: AboutView },
+      { path: '/contact', name: 'contact', component: ContactView },
     ],
   })
 }
@@ -28,6 +30,7 @@ describe('App', () => {
     expect(wrapper.find('nav').exists()).toBe(true)
     expect(wrapper.text()).toContain('Home')
     expect(wrapper.text()).toContain('About')
+    expect(wrapper.text()).toContain('Contact')
   })
 
   it('renders home view by default', async () => {
