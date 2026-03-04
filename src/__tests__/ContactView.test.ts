@@ -17,9 +17,9 @@ describe('ContactView.vue', () => {
 
     const errorTexts = wrapper.findAll('.error-text')
     expect(errorTexts.length).toBe(3)
-    expect(errorTexts[0].text()).toBe('Name is required')
-    expect(errorTexts[1].text()).toBe('Email is required')
-    expect(errorTexts[2].text()).toBe('Message is required')
+    expect(errorTexts[0]?.text()).toBe('Name is required')
+    expect(errorTexts[1]?.text()).toBe('Email is required')
+    expect(errorTexts[2]?.text()).toBe('Message is required')
   })
 
   it('shows error for invalid email format', async () => {
@@ -41,5 +41,13 @@ describe('ContactView.vue', () => {
 
     expect(wrapper.find('.success-message').exists()).toBe(true)
     expect(wrapper.find('.success-message').text()).toContain('Your message has been sent successfully')
+  })
+
+  it('resets the form when Reset button is clicked', async () => {
+    const wrapper = mount(ContactView)
+    await wrapper.find('#name').setValue('John Doe')
+    await wrapper.find('.secondary-btn').trigger('click')
+    
+    expect((wrapper.find('#name').element as HTMLInputElement).value).toBe('')
   })
 })

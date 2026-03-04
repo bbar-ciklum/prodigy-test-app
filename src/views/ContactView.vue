@@ -1,3 +1,54 @@
+<template>
+  <div class="contact">
+    <h2>Contact Us</h2>
+    <div v-if="submitted" class="success-message">
+      <p>Thank you! Your message has been sent successfully.</p>
+      <button @click="resetForm">Send another message</button>
+    </div>
+    <form v-else @submit.prevent="handleSubmit" novalidate>
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <input 
+          type="text" 
+          id="name" 
+          v-model="form.name" 
+          :class="{ 'error-input': errors.name }"
+          placeholder="Your name"
+        />
+        <span v-if="errors.name" class="error-text">{{ errors.name }}</span>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input 
+          type="email" 
+          id="email" 
+          v-model="form.email" 
+          :class="{ 'error-input': errors.email }"
+          placeholder="your.email@example.com"
+        />
+        <span v-if="errors.email" class="error-text">{{ errors.email }}</span>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message:</label>
+        <textarea 
+          id="message" 
+          v-model="form.message" 
+          :class="{ 'error-input': errors.message }"
+          placeholder="How can we help?"
+        ></textarea>
+        <span v-if="errors.message" class="error-text">{{ errors.message }}</span>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit">Send Message</button>
+        <button type="button" @click="resetForm" class="secondary-btn">Reset</button>
+      </div>
+    </form>
+  </div>
+</template>
+
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
 
@@ -15,6 +66,16 @@ const errors = reactive({
 
 const submitted = ref(false)
 
+const resetForm = () => {
+  form.name = ''
+  form.email = ''
+  form.message = ''
+  errors.name = ''
+  errors.email = ''
+  errors.message = ''
+  submitted.value = false
+}
+
 const validateEmail = (email: string) => {
   return String(email)
     .toLowerCase()
@@ -31,58 +92,9 @@ const handleSubmit = () => {
   if (!errors.name && !errors.email && !errors.message) {
     submitted.value = true
     console.log('Form submitted:', form)
-    // Clear form
-    form.name = ''
-    form.email = ''
-    form.message = ''
   }
 }
 </script>
-
-<template>
-  <div class="contact">
-    <h2>Contact Us</h2>
-    <div v-if="submitted" class="success-message">
-      <p>Thank you! Your message has been sent successfully.</p>
-      <button @click="submitted = false">Send another message</button>
-    </div>
-    <form v-else @submit.prevent="handleSubmit" novalidate>
-      <div class="form-group">
-        <label for="name">Name:</label>
-        <input 
-          type="text" 
-          id="name" 
-          v-model="form.name" 
-          :class="{ 'error-input': errors.name }"
-        />
-        <span v-if="errors.name" class="error-text">{{ errors.name }}</span>
-      </div>
-
-      <div class="form-group">
-        <label for="email">Email:</label>
-        <input 
-          type="email" 
-          id="email" 
-          v-model="form.email" 
-          :class="{ 'error-input': errors.email }"
-        />
-        <span v-if="errors.email" class="error-text">{{ errors.email }}</span>
-      </div>
-
-      <div class="form-group">
-        <label for="message">Message:</label>
-        <textarea 
-          id="message" 
-          v-model="form.message" 
-          :class="{ 'error-input': errors.message }"
-        ></textarea>
-        <span v-if="errors.message" class="error-text">{{ errors.message }}</span>
-      </div>
-
-      <button type="submit">Submit</button>
-    </form>
-  </div>
-</template>
 
 <style scoped>
 .contact {
@@ -91,6 +103,7 @@ const handleSubmit = () => {
   padding: 1rem;
   border: 1px solid #ddd;
   border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .form-group {
@@ -106,10 +119,16 @@ label {
 
 input, textarea {
   width: 100%;
-  padding: 0.5rem;
+  padding: 0.75rem;
   border: 1px solid #ccc;
   border-radius: 4px;
   box-sizing: border-box;
+  font-family: inherit;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
 }
 
 .error-input {
@@ -124,24 +143,41 @@ input, textarea {
 }
 
 .success-message {
-  padding: 1rem;
+  padding: 2rem;
   background-color: #f6ffed;
   border: 1px solid #b7eb8f;
   border-radius: 4px;
   color: #52c41a;
+  text-align: center;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
 }
 
 button {
   background-color: #42b883;
   color: white;
-  padding: 0.6rem 1.2rem;
+  padding: 0.75rem 1.5rem;
   border: none;
   border-radius: 4px;
   cursor: pointer;
   font-weight: bold;
+  flex: 1;
+  transition: background-color 0.2s;
 }
 
 button:hover {
   background-color: #3aa876;
+}
+
+.secondary-btn {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.secondary-btn:hover {
+  background-color: #e0e0e0;
 }
 </style>
