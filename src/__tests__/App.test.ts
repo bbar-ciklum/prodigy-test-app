@@ -11,6 +11,7 @@ function createTestRouter() {
     routes: [
       { path: '/', name: 'home', component: HomeView },
       { path: '/about', name: 'about', component: AboutView },
+      { path: '/contact', name: 'contact', component: () => import('../views/ContactView.vue') },
     ],
   })
 }
@@ -28,6 +29,7 @@ describe('App', () => {
     expect(wrapper.find('nav').exists()).toBe(true)
     expect(wrapper.text()).toContain('Home')
     expect(wrapper.text()).toContain('About')
+    expect(wrapper.text()).toContain('Contact')
   })
 
   it('renders home view by default', async () => {
